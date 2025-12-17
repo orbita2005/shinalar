@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mashinalar - Auto Shinalar</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <div class="logo">
+                    <h1>Auto Shinalar</h1>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Bosh Sahifa</a></li>
+                    <li><a href="cars.html" class="active">Mashinalar</a></li>
+                    <li><a href="tires.html">Shinalar</a></li>
+                    <li><a href="about.html">Biz Haqimizda</a></li>
+                    <li><a href="contact.html">Aloqa</a></li>
+                    <li class="cart-link-hidden"><a href="cart.html">Savat <span id="cartCountBadge" class="cart-badge">0</span></a></li>
+                    <li><a href="login.html" class="btn-login" id="loginBtn">Kirish</a></li>
+                    <li><a href="register.html" class="btn-register" id="registerBtn">Ro'yxatdan O'tish</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <h1>Mashinalar Katalogi</h1>
+                <p>Mashinangizni tanlang va mos shinalarni toping</p>
+            </div>
+        </section>
+
+        <section class="cars-section">
+            <div class="container">
+                <div class="filter-bar">
+                    <input type="text" id="carFilter" placeholder="Mashina markasini qidirish..." onkeyup="filterCars()">
+                    <select id="brandFilter" onchange="filterCars()">
+                        <option value="">Barcha Markalar</option>
+                        <option value="Toyota">Toyota</option>
+                        <option value="Chevrolet">Chevrolet</option>
+                        <option value="Nissan">Nissan</option>
+                        <option value="Hyundai">Hyundai</option>
+                        <option value="Kia">Kia</option>
+                        <option value="Ford">Ford</option>
+                        <option value="Honda">Honda</option>
+                        <option value="Mazda">Mazda</option>
+                        <option value="Volkswagen">Volkswagen</option>
+                        <option value="BMW">BMW</option>
+                        <option value="Mercedes-Benz">Mercedes-Benz</option>
+                        <option value="Audi">Audi</option>
+                        <option value="Lexus">Lexus</option>
+                        <option value="Subaru">Subaru</option>
+                    </select>
+                </div>
+
+                <div class="cars-grid" id="carsGrid">
+                    <div class="car-card" data-brand="Toyota" data-name="Toyota Camry">
+                        <img src="img/cars/2025_Toyota_Camry_LE,_front_left,_05-24-2025.jpg" alt="Toyota Camry">
+                        <h3>Toyota Camry</h3>
+                        <p><strong>Shina o'lchami:</strong> 215/60R16</p>
+                        <p><strong>Yil:</strong> 2015-2024</p>
+                        <a href="tires.html?car=toyota-camry" class="btn-primary">Shinalarni Ko'rish</a>
+                    </div>
+                    <div class="car-card" data-brand="Chevrolet" data-name="Chevrolet Malibu">
+                        <img src="img/cars/Malibu.jpg" alt="Chevrolet Malibu">
+                        <h3>Chevrolet Malibu</h3>
+                        <p><strong>Shina o'lchami:</strong> 225/55R17</p>
+                        <p><strong>Yil:</strong> 2016-2024</p>
+                        <a href="tires.html?car=chevrolet-malibu" class="btn-primary">Shinalarni Ko'rish</a>
+                    </div>
+                    <div class="car-card" data-brand="Nissan" data-name="Nissan Altima">
+                        <img src="img/cars/Nissan Altima.jpg" alt="Nissan Altima">
+                        <h3>Nissan Altima</h3>
+                        <p><strong>Shina o'lchami:</strong> 215/55R17</p>
+                        <p><strong>Yil:</strong> 2013-2024</p>
+                        <a href="tires.html?car=nissan-altima" class="btn-primary">Shinalarni Ko'rish</a>
+                    </div>
+                    <div class="car-card" data-brand="Hyundai" data-name="Hyundai Elantra">
+                        <img src="img/cars/hyundai elantra.jpg" alt="Hyundai Elantra">
+                        <h3>Hyundai Elantra</h3>
+                        <p><strong>Shina o'lchami:</strong> 205/55R16</p>
+                        <p><strong>Yil:</strong> 2011-2024</p>
+                        <a href="tires.html?car=hyundai-elantra" class="btn-primary">Shinalarni Ko'rish</a>
+                    </div>
+                    <div class="car-card" data-brand="Kia" data-name="Kia Optima">
+                        <img src="img/cars/Kia Sportage.jpg" alt="Kia Optima">
+                        <h3>Kia Optima</h3>
+                        <p><strong>Shina o'lchami:</strong> 215/55R17</p>
+                        <p><strong>Yil:</strong> 2011-2020</p>
+                        <a href="tires.html?car=kia-optima" class="btn-primary">Shinalarni Ko'rish</a>
+                    </div>
+                    <div class="car-card" data-brand="Ford" data-name="Ford Fusion">
+                        <img src="img/cars/Ford Focus.jpg" alt="Ford Fusion">
+                        <h3>Ford Fusion</h3>
+                        <p><strong>Shina o'lchami:</strong> 225/50R17</p>
+                        <p><strong>Yil:</strong> 2013-2020</p>
+                        <a href="tires.html?car=ford-fusion" class="btn-primary">Shinalarni Ko'rish</a>
+                    </div>
+                    <div class="car-card" data-brand="Toyota" data-name="Toyota Corolla">
+                        <img src="img/cars/Toyota_Corolla.jpg" alt="Toyota Corolla">
+                        <h3>Toyota Corolla</h3>
+                        <p><strong>Shina o'lchami:</strong> 195/65R15</p>
+                        <p><strong>Yil:</strong> 2014-2024</p>
+                        <a href="tires.html?car=toyota-corolla" class="btn-primary">Shinalarni Ko'rish</a>
+                    </div>
+                    <div class="car-card" data-brand="Hyundai" data-name="Hyundai Sonata">
+                        <img src="img/cars/Hyundai Elantra.jpg" alt="Hyundai Sonata">
+                        <h3>Hyundai Sonata</h3>
+                        <p><strong>Shina o'lchami:</strong> 225/50R17</p>
+                        <p><strong>Yil:</strong> 2015-2024</p>
+                        <a href="tires.html?car=hyundai-sonata" class="btn-primary">Shinalarni Ko'rish</a>
+                    </div>
+                    <div class="car-card" data-brand="Honda" data-name="Honda Accord">
+                        <img src="img/cars/honda_accord.jpg" alt="Honda Accord">
+                        <h3>Honda Accord</h3>
+                        <p><strong>Shina o'lchami:</strong> 235/45R18</p>
+                        <p><strong>Yil:</strong> 2013-2024</p>
+                        <a href="tires.html?car=honda-accord" class="btn-primary">Shinalarni Ko'rish</a>
+                    </div>
+                    <div class="car-card" data-brand="Honda" data-name="Honda Civic">
+                        <img src="img/cars/Honda Civic.jpg" alt="Honda Civic">
+                        <h3>Honda Civic</h3>
+                        <p><strong>Shina o'lchami:</strong> 215/55R16</p>
+                        <p><strong>Yil:</strong> 2012-2024</p>
+                        <a href="tires.html?car=honda-civic" class="btn-primary">Shinalarni Ko'rish</a>
+                    </div>
+                    <div class="car-card" data-brand="Mazda" data-name="Mazda 6">
+                        <img src="img/cars/Mercedes-Benz C-Class.jpg" alt="Mazda 6">
+                        <h3>Mazda 6</h3>
+                        <p><strong>Shina o'lchami:</strong> 225/55R17</p>
+                        <p><strong>Yil:</strong> 2014-2024</p>
+                        <a href="tires.html?car=mazda-6" class="btn-primary">Shinalarni Ko'rish</a>
+                    </div>
+                    <div class="car-card" data-brand="Mazda" data-name="Mazda 3">
+                        <img src="img/cars/Mercedes-Benz E-Class.jpg" alt="Mazda 3">
+                        <h3>Mazda 3</h3>
+                        <p><strong>Shina o'lchami:</strong> 205/60R16</p>
+                        <p><strong>Yil:</strong> 2014-2024</p>
+                        <a href="tires.html?car=mazda-3" class="btn-primary">Shinalarni Ko'rish</a>
+                    </div>
+                    <div class="car-card" data-brand="Volkswagen" data-name="Volkswagen Passat">
+                        <img src="img/cars/Volkswagen Jetta.jpg" alt="Volkswagen Passat">
+                        <h3>Volkswagen Passat</h3>
+                        <p><strong>Shina o'lchami:</strong> 215/60R16</p>
+                        <p><strong>Yil:</strong> 2012-2022</p>
+                        <a href="tires.html?car=vw-passat" class="btn-primary">Shinalarni Ko'rish</a>
+                    </div>
+                    <div class="car-card" data-brand="Volkswagen" data-name="Volkswagen Jetta">
+                        <img src="img/cars/Kia Sportage.jpg" alt="Volkswagen Jetta">
+                        <h3>Volkswagen Jetta</h3>
+                        <p><strong>Shina o'lchami:</strong> 205/55R16</p>
+                        <p><strong>Yil:</strong> 2011-2024</p>
+                        <a href="tires.html?car=vw-jetta" class="btn-primary">Shinalarni Ko'rish</a>
+                    </div>
+                    <div class="car-card" data-brand="BMW" data-name="BMW 3 Series">
+                        <img src="img/cars/BMW 5 Series.jpg" alt="BMW 3 Series">
+                        <h3>BMW 3 Series</h3>
+                        <p><strong>Shina o'lchami:</strong> 225/50R17</p>
+                        <p><strong>Yil:</strong> 2012-2024</p>
+                        <a href="tires.html?car=bmw-3-series" class="btn-primary">Shinalarni Ko'rish</a>
+                    </div>
+                    <div class="car-card" data-brand="BMW" data-name="BMW 5 Series">
+                        <img src="img/cars/Honda Civic.jpg" alt="BMW 5 Series">
+                        <h3>BMW 5 Series</h3>
+                        <p><strong>Shina o'lchami:</strong> 245/45R18</p>
+                        <p><strong>Yil:</strong> 2011-2024</p>
+                        <a href="tires.html?car=bmw-5-series" class="btn-primary">Shinalarni Ko'rish</a>
+                    </div>
+                    <div class="car-card" data-brand="Mercedes-Benz" data-name="Mercedes-Benz C-Class">
+                        <img src="img/cars/Mercedes-Benz C-Class.jpg" alt="Mercedes-Benz C-Class">
+                        <h3>Mercedes-Benz C-Class</h3>
+                        <p><strong>Shina o'lchami:</strong> 225/50R17</p>
+                        <p><strong>Yil:</strong> 2015-2024</p>
+                        <a href="tires.html?car=mercedes-c-class" class="btn-primary">Shinalarni Ko'rish</a>
+                    </div>
+                    <div class="car-card" data-brand="Mercedes-Benz" data-name="Mercedes-Benz E-Class">
+                        <img src="img/cars/Mercedes-Benz E-Class.jpg" alt="Mercedes-Benz E-Class">
+                        <h3>Mercedes-Benz E-Class</h3>
+                        <p><strong>Shina o'lchami:</strong> 245/45R18</p>
+                        <p><strong>Yil:</strong> 2017-2024</p>
+                        <a href="tires.html?car=mercedes-e-class" class="btn-primary">Shinalarni Ko'rish</a>
+                    </div>
+                    <div class="car-card" data-brand="Audi" data-name="Audi A4">
+                        <img src="img/cars/Audi A4.JPG" alt="Audi A4">
+                        <h3>Audi A4</h3>
+                        <p><strong>Shina o'lchami:</strong> 225/50R17</p>
+                        <p><strong>Yil:</strong> 2016-2024</p>
+                        <a href="tires.html?car=audi-a4" class="btn-primary">Shinalarni Ko'rish</a>
+                    </div>
+                    <div class="car-card" data-brand="Audi" data-name="Audi A6">
+                        <img src="img/cars/Audi A6.jpg" alt="Audi A6">
+                        <h3>Audi A6</h3>
+                        <p><strong>Shina o'lchami:</strong> 245/45R18</p>
+                        <p><strong>Yil:</strong> 2012-2024</p>
+                        <a href="tires.html?car=audi-a6" class="btn-primary">Shinalarni Ko'rish</a>
+                    </div>
+                    <div class="car-card" data-brand="Lexus" data-name="Lexus ES">
+                        <img src="img/cars/Lexus ES.jpg" alt="Lexus ES">
+                        <h3>Lexus ES</h3>
+                        <p><strong>Shina o'lchami:</strong> 215/55R17</p>
+                        <p><strong>Yil:</strong> 2013-2024</p>
+                        <a href="tires.html?car=lexus-es" class="btn-primary">Shinalarni Ko'rish</a>
+                    </div>
+                    <div class="car-card" data-brand="Lexus" data-name="Lexus IS">
+                        <img src="img/cars/Lexus IS.jpg" alt="Lexus IS">
+                        <h3>Lexus IS</h3>
+                        <p><strong>Shina o'lchami:</strong> 225/45R17</p>
+                        <p><strong>Yil:</strong> 2014-2024</p>
+                        <a href="tires.html?car=lexus-is" class="btn-primary">Shinalarni Ko'rish</a>
+                    </div>
+                    <div class="car-card" data-brand="Subaru" data-name="Subaru Legacy">
+                        <img src="img/cars/rav4.jpg" alt="Subaru Legacy">
+                        <h3>Subaru Legacy</h3>
+                        <p><strong>Shina o'lchami:</strong> 225/50R17</p>
+                        <p><strong>Yil:</strong> 2015-2024</p>
+                        <a href="tires.html?car=subaru-legacy" class="btn-primary">Shinalarni Ko'rish</a>
+                    </div>
+                    <div class="car-card" data-brand="Subaru" data-name="Subaru Impreza">
+                        <img src="img/cars/Volkswagen Jetta.jpg" alt="Subaru Impreza">
+                        <h3>Subaru Impreza</h3>
+                        <p><strong>Shina o'lchami:</strong> 205/55R16</p>
+                        <p><strong>Yil:</strong> 2012-2024</p>
+                        <a href="tires.html?car=subaru-impreza" class="btn-primary">Shinalarni Ko'rish</a>
+                    </div>
+                    <div class="car-card" data-brand="Toyota" data-name="Toyota RAV4">
+                        <img src="img/cars/Toyota_Corolla.jpg" alt="Toyota RAV4">
+                        <h3>Toyota RAV4</h3>
+                        <p><strong>Shina o'lchami:</strong> 225/65R17</p>
+                        <p><strong>Yil:</strong> 2013-2024</p>
+                        <a href="tires.html?car=toyota-rav4" class="btn-primary">Shinalarni Ko'rish</a>
+                    </div>
+                    <div class="car-card" data-brand="Toyota" data-name="Toyota Highlander">
+                        <img src="img/cars/tayota Highlander.webp" alt="Toyota Highlander">
+                        <h3>Toyota Highlander</h3>
+                        <p><strong>Shina o'lchami:</strong> 245/60R18</p>
+                        <p><strong>Yil:</strong> 2014-2024</p>
+                        <a href="tires.html?car=toyota-highlander" class="btn-primary">Shinalarni Ko'rish</a>
+                    </div>
+                    <div class="car-card" data-brand="Honda" data-name="Honda CR-V">
+                        <img src="img/cars/honda_accord.jpg" alt="Honda CR-V">
+                        <h3>Honda CR-V</h3>
+                        <p><strong>Shina o'lchami:</strong> 235/65R17</p>
+                        <p><strong>Yil:</strong> 2012-2024</p>
+                        <a href="tires.html?car=honda-cr-v" class="btn-primary">Shinalarni Ko'rish</a>
+                    </div>
+                    <div class="car-card" data-brand="Nissan" data-name="Nissan Sentra">
+                        <img src="img/cars/Nissan Sentra.jpg" alt="Nissan Sentra">
+                        <h3>Nissan Sentra</h3>
+                        <p><strong>Shina o'lchami:</strong> 205/55R16</p>
+                        <p><strong>Yil:</strong> 2013-2024</p>
+                        <a href="tires.html?car=nissan-sentra" class="btn-primary">Shinalarni Ko'rish</a>
+                    </div>
+                    <div class="car-card" data-brand="Nissan" data-name="Nissan Maxima">
+                        <img src="img/cars/Nissan Altima.jpg" alt="Nissan Maxima">
+                        <h3>Nissan Maxima</h3>
+                        <p><strong>Shina o'lchami:</strong> 245/45R18</p>
+                        <p><strong>Yil:</strong> 2016-2024</p>
+                        <a href="tires.html?car=nissan-maxima" class="btn-primary">Shinalarni Ko'rish</a>
+                    </div>
+                    <div class="car-card" data-brand="Hyundai" data-name="Hyundai Tucson">
+                        <img src="img/cars/Hyundai Elantra.jpg" alt="Hyundai Tucson">
+                        <h3>Hyundai Tucson</h3>
+                        <p><strong>Shina o'lchami:</strong> 225/60R17</p>
+                        <p><strong>Yil:</strong> 2016-2024</p>
+                        <a href="tires.html?car=hyundai-tucson" class="btn-primary">Shinalarni Ko'rish</a>
+                    </div>
+                    <div class="car-card" data-brand="Kia" data-name="Kia Sportage">
+                        <img src="img/cars/Kia Sportage.jpg" alt="Kia Sportage">
+                        <h3>Kia Sportage</h3>
+                        <p><strong>Shina o'lchami:</strong> 225/60R17</p>
+                        <p><strong>Yil:</strong> 2017-2024</p>
+                        <a href="tires.html?car=kia-sportage" class="btn-primary">Shinalarni Ko'rish</a>
+                    </div>
+                    <div class="car-card" data-brand="Ford" data-name="Ford Focus">
+                        <img src="img/cars/Ford Escape.jpg" alt="Ford Focus">
+                        <h3>Ford Focus</h3>
+                        <p><strong>Shina o'lchami:</strong> 205/60R16</p>
+                        <p><strong>Yil:</strong> 2012-2018</p>
+                        <a href="tires.html?car=ford-focus" class="btn-primary">Shinalarni Ko'rish</a>
+                    </div>
+                    <div class="car-card" data-brand="Ford" data-name="Ford Escape">
+                        <img src="img/cars/2025_Toyota_Camry_LE,_front_left,_05-24-2025.jpg" alt="Ford Escape">
+                        <h3>Ford Escape</h3>
+                        <p><strong>Shina o'lchami:</strong> 225/65R17</p>
+                        <p><strong>Yil:</strong> 2013-2024</p>
+                        <a href="tires.html?car=ford-escape" class="btn-primary">Shinalarni Ko'rish</a>
+                    </div>
+                    <div class="car-card" data-brand="Chevrolet" data-name="Chevrolet Cruze">
+                        <img src="img/cars/Chevrolet Cruze.jpg" alt="Chevrolet Cruze">
+                        <h3>Chevrolet Cruze</h3>
+                        <p><strong>Shina o'lchami:</strong> 205/55R16</p>
+                        <p><strong>Yil:</strong> 2011-2019</p>
+                        <a href="tires.html?car=chevrolet-cruze" class="btn-primary">Shinalarni Ko'rish</a>
+                    </div>
+                    <div class="car-card" data-brand="Chevrolet" data-name="Chevrolet Equinox">
+                        <img src="img/cars/Chevrolet Equinox.jpg" alt="Chevrolet Equinox">
+                        <h3>Chevrolet Equinox</h3>
+                        <p><strong>Shina o'lchami:</strong> 225/65R17</p>
+                        <p><strong>Yil:</strong> 2018-2024</p>
+                        <a href="tires.html?car=chevrolet-equinox" class="btn-primary">Shinalarni Ko'rish</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Auto Tires</h3>
+                    <p>Mashinangizga mos shinalarni topish uchun eng yaxshi manba</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Tez Havolalar</h4>
+                    <ul>
+                        <li><a href="index.html">Bosh Sahifa</a></li>
+                        <li><a href="cars.html">Mashinalar</a></li>
+                        <li><a href="tires.html">Shinalar</a></li>
+                        <li><a href="about.html">Biz Haqimizda</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Aloqa</h4>
+                    <p>📞 +998 93 577 05 18</p>
+                    <p>📧 xaker0518@gmail.com</p>
+                    <p>📍 Xonqa tumani</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

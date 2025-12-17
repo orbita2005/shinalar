@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shinalar - Auto Shinalar</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <div class="logo">
+                    <h1>Auto Shinalar</h1>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Bosh Sahifa</a></li>
+                    <li><a href="cars.html">Mashinalar</a></li>
+                    <li><a href="tires.html" class="active">Shinalar</a></li>
+                    <li><a href="about.html">Biz Haqimizda</a></li>
+                    <li><a href="contact.html">Aloqa</a></li>
+                    <li class="cart-link-hidden"><a href="cart.html">Savat <span id="cartCountBadge" class="cart-badge">0</span></a></li>
+                    <li><a href="login.html" class="btn-login" id="loginBtn">Kirish</a></li>
+                    <li><a href="register.html" class="btn-register" id="registerBtn">Ro'yxatdan O'tish</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <h1>Shinalar Katalogi</h1>
+                <p>Mashinangizga mos shinalarni toping</p>
+            </div>
+        </section>
+
+        <section class="tires-section">
+            <div class="container">
+                <div class="tire-selector">
+                    <h2>Mashinangizni Tanlang</h2>
+                    <select id="carSelect" onchange="filterTiresByCar()">
+                        <option value="">Barcha Mashinalar</option>
+                        <option value="toyota-camry">Toyota Camry</option>
+                        <option value="chevrolet-malibu">Chevrolet Malibu</option>
+                        <option value="nissan-altima">Nissan Altima</option>
+                        <option value="hyundai-elantra">Hyundai Elantra</option>
+                        <option value="kia-optima">Kia Optima</option>
+                        <option value="ford-fusion">Ford Fusion</option>
+                        <option value="toyota-corolla">Toyota Corolla</option>
+                        <option value="hyundai-sonata">Hyundai Sonata</option>
+                        <option value="honda-accord">Honda Accord</option>
+                        <option value="honda-civic">Honda Civic</option>
+                        <option value="mazda-6">Mazda 6</option>
+                        <option value="bmw-3-series">BMW 3 Series</option>
+                        <option value="mercedes-c-class">Mercedes-Benz C-Class</option>
+                        <option value="audi-a4">Audi A4</option>
+                        <option value="lexus-es">Lexus ES</option>
+                        <option value="toyota-rav4">Toyota RAV4</option>
+                        <option value="honda-cr-v">Honda CR-V</option>
+                        <option value="nissan-sentra">Nissan Sentra</option>
+                        <option value="hyundai-tucson">Hyundai Tucson</option>
+                    </select>
+                    <div class="filter-bar">
+                        <input type="text" id="tireFilter" placeholder="Shina o'lchamini qidirish..." onkeyup="filterTires()">
+                        <select id="brandFilter" onchange="filterTires()">
+                            <option value="">Barcha Brendlar</option>
+                            <option value="Michelin">Michelin</option>
+                            <option value="Bridgestone">Bridgestone</option>
+                            <option value="Continental">Continental</option>
+                            <option value="Goodyear">Goodyear</option>
+                            <option value="Pirelli">Pirelli</option>
+                            <option value="Dunlop">Dunlop</option>
+                            <option value="Yokohama">Yokohama</option>
+                            <option value="Hankook">Hankook</option>
+                            <option value="Nokian">Nokian</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="tires-grid" id="tiresGrid">
+                    <div class="tire-card" data-car="toyota-camry" data-size="215/60R16" data-brand="Michelin">
+                        <img src="img/tires/tires2.png" alt="Michelin Shina" style="width: 300px; height: 300px;">
+                        <h3>Michelin Primacy 4</h3>
+                        <p class="tire-size">215/60R16</p>
+                        <p class="tire-price">1,200,000 so'm</p>
+                        <p class="tire-info">Mashina: Toyota Camry</p>
+                        <button class="btn-primary" onclick="addToCart('Michelin Primacy 4', 1200000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="toyota-camry" data-size="215/60R16" data-brand="Bridgestone">
+                        <img src="img/tires/tires2.png" alt="Bridgestone Shina" style="width: 300px; height: 300px;">
+                        <h3>Bridgestone Turanza T001</h3>
+                        <p class="tire-size">215/60R16</p>
+                        <p class="tire-price">1,180,000 so'm</p>
+                        <p class="tire-info">Mashina: Toyota Camry</p>
+                        <button class="btn-primary" onclick="addToCart('Bridgestone Turanza T001 - Camry', 1180000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="toyota-camry" data-size="215/60R16" data-brand="Continental">
+                        <img src="img/tires/tires2.png" alt="Continental Shina" style="width: 300px; height: 300px;">
+                        <h3>Continental PremiumContact 6</h3>
+                        <p class="tire-size">215/60R16</p>
+                        <p class="tire-price">1,250,000 so'm</p>
+                        <p class="tire-info">Mashina: Toyota Camry</p>
+                        <button class="btn-primary" onclick="addToCart('Continental PremiumContact 6 - Camry', 1250000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="toyota-camry" data-size="215/60R16" data-brand="Goodyear">
+                        <img src="img/tires/tires2.png" alt="Goodyear Shina" style="width: 300px; height: 300px;">
+                        <h3>Goodyear EfficientGrip Performance</h3>
+                        <p class="tire-size">215/60R16</p>
+                        <p class="tire-price">1,150,000 so'm</p>
+                        <p class="tire-info">Mashina: Toyota Camry</p>
+                        <button class="btn-primary" onclick="addToCart('Goodyear EfficientGrip Performance - Camry', 1150000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="chevrolet-malibu" data-size="225/55R17" data-brand="Bridgestone">
+                        <img src="img/tires/tires2.png" alt="Bridgestone Shina" style="width: 300px; height: 300px;">
+                        <h3>Bridgestone Turanza T001</h3>
+                        <p class="tire-size">225/55R17</p>
+                        <p class="tire-price">1,450,000 so'm</p>
+                        <p class="tire-info">Mashina: Chevrolet Malibu</p>
+                        <button class="btn-primary" onclick="addToCart('Bridgestone Turanza T001', 1450000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="chevrolet-malibu" data-size="225/55R17" data-brand="Michelin">
+                        <img src="img/tires/tires2.png" alt="Michelin Shina" style="width: 300px; height: 300px;">
+                        <h3>Michelin Primacy 4</h3>
+                        <p class="tire-size">225/55R17</p>
+                        <p class="tire-price">1,480,000 so'm</p>
+                        <p class="tire-info">Mashina: Chevrolet Malibu</p>
+                        <button class="btn-primary" onclick="addToCart('Michelin Primacy 4 - Malibu', 1480000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="chevrolet-malibu" data-size="225/55R17" data-brand="Continental">
+                        <img src="img/tires/tires2.png" alt="Continental Shina" style="width: 300px; height: 300px;">
+                        <h3>Continental ContiPremiumContact 5</h3>
+                        <p class="tire-size">225/55R17</p>
+                        <p class="tire-price">1,420,000 so'm</p>
+                        <p class="tire-info">Mashina: Chevrolet Malibu</p>
+                        <button class="btn-primary" onclick="addToCart('Continental ContiPremiumContact 5 - Malibu', 1420000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="chevrolet-malibu" data-size="225/55R17" data-brand="Pirelli">
+                        <img src="img/tires/tires2.png" alt="Pirelli Shina" style="width: 300px; height: 300px;">
+                        <h3>Pirelli Cinturato P7</h3>
+                        <p class="tire-size">225/55R17</p>
+                        <p class="tire-price">1,500,000 so'm</p>
+                        <p class="tire-info">Mashina: Chevrolet Malibu</p>
+                        <button class="btn-primary" onclick="addToCart('Pirelli Cinturato P7 - Malibu', 1500000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="nissan-altima" data-size="215/55R17" data-brand="Continental">
+                        <img src="img/tires/tires2.png" alt="Continental Shina" style="width: 300px; height: 300px;">
+                        <h3>Continental PremiumContact 6</h3>
+                        <p class="tire-size">215/55R17</p>
+                        <p class="tire-price">1,350,000 so'm</p>
+                        <p class="tire-info">Mashina: Nissan Altima</p>
+                        <button class="btn-primary" onclick="addToCart('Continental PremiumContact 6', 1350000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="nissan-altima" data-size="215/55R17" data-brand="Michelin">
+                        <img src="img/tires/tires2.png" alt="Michelin Shina" style="width: 300px; height: 300px;">
+                        <h3>Michelin Energy Saver</h3>
+                        <p class="tire-size">215/55R17</p>
+                        <p class="tire-price">1,380,000 so'm</p>
+                        <p class="tire-info">Mashina: Nissan Altima</p>
+                        <button class="btn-primary" onclick="addToCart('Michelin Energy Saver - Altima', 1380000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="nissan-altima" data-size="215/55R17" data-brand="Bridgestone">
+                        <img src="img/tires/tires2.png" alt="Bridgestone Shina" style="width: 300px; height: 300px;">
+                        <h3>Bridgestone Potenza RE050</h3>
+                        <p class="tire-size">215/55R17</p>
+                        <p class="tire-price">1,320,000 so'm</p>
+                        <p class="tire-info">Mashina: Nissan Altima</p>
+                        <button class="btn-primary" onclick="addToCart('Bridgestone Potenza RE050 - Altima', 1320000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="nissan-altima" data-size="215/55R17" data-brand="Goodyear">
+                        <img src="img/tires/tires2.png" alt="Goodyear Shina" style="width: 300px; height: 300px;">
+                        <h3>Goodyear Assurance TripleMax</h3>
+                        <p class="tire-size">215/55R17</p>
+                        <p class="tire-price">1,300,000 so'm</p>
+                        <p class="tire-info">Mashina: Nissan Altima</p>
+                        <button class="btn-primary" onclick="addToCart('Goodyear Assurance TripleMax - Altima', 1300000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="hyundai-elantra" data-size="205/55R16" data-brand="Goodyear">
+                        <img src="img/tires/tires2.png" alt="Goodyear Shina" style="width: 300px; height: 300px;">
+                        <h3>Goodyear EfficientGrip Performance</h3>
+                        <p class="tire-size">205/55R16</p>
+                        <p class="tire-price">1,100,000 so'm</p>
+                        <p class="tire-info">Mashina: Hyundai Elantra</p>
+                        <button class="btn-primary" onclick="addToCart('Goodyear EfficientGrip Performance', 1100000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="hyundai-elantra" data-size="205/55R16" data-brand="Michelin">
+                        <img src="img/tires/tires2.png" alt="Michelin Shina" style="width: 300px; height: 300px;">
+                        <h3>Michelin Primacy 4</h3>
+                        <p class="tire-size">205/55R16</p>
+                        <p class="tire-price">1,150,000 so'm</p>
+                        <p class="tire-info">Mashina: Hyundai Elantra</p>
+                        <button class="btn-primary" onclick="addToCart('Michelin Primacy 4 - Elantra', 1150000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="hyundai-elantra" data-size="205/55R16" data-brand="Bridgestone">
+                        <img src="img/tires/tires2.png" alt="Bridgestone Shina" style="width: 300px; height: 300px;">
+                        <h3>Bridgestone Ecopia EP150</h3>
+                        <p class="tire-size">205/55R16</p>
+                        <p class="tire-price">1,080,000 so'm</p>
+                        <p class="tire-info">Mashina: Hyundai Elantra</p>
+                        <button class="btn-primary" onclick="addToCart('Bridgestone Ecopia EP150 - Elantra', 1080000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="hyundai-elantra" data-size="205/55R16" data-brand="Continental">
+                        <img src="img/tires/tires2.png" alt="Continental Shina" style="width: 300px; height: 300px;">
+                        <h3>Continental ContiPremiumContact 5</h3>
+                        <p class="tire-size">205/55R16</p>
+                        <p class="tire-price">1,120,000 so'm</p>
+                        <p class="tire-info">Mashina: Hyundai Elantra</p>
+                        <button class="btn-primary" onclick="addToCart('Continental ContiPremiumContact 5 - Elantra', 1120000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="kia-optima" data-size="215/55R17" data-brand="Pirelli">
+                        <img src="img/tires/tires2.png" alt="Pirelli Shina" style="width: 300px; height: 300px;">
+                        <h3>Pirelli Cinturato P7</h3>
+                        <p class="tire-size">215/55R17</p>
+                        <p class="tire-price">1,400,000 so'm</p>
+                        <p class="tire-info">Mashina: Kia Optima</p>
+                        <button class="btn-primary" onclick="addToCart('Pirelli Cinturato P7', 1400000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="kia-optima" data-size="215/55R17" data-brand="Michelin">
+                        <img src="img/tires/tires2.png" alt="Michelin Shina" style="width: 300px; height: 300px;">
+                        <h3>Michelin Primacy 4</h3>
+                        <p class="tire-size">215/55R17</p>
+                        <p class="tire-price">1,420,000 so'm</p>
+                        <p class="tire-info">Mashina: Kia Optima</p>
+                        <button class="btn-primary" onclick="addToCart('Michelin Primacy 4 - Optima', 1420000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="kia-optima" data-size="215/55R17" data-brand="Bridgestone">
+                        <img src="img/tires/tires2.png" alt="Bridgestone Shina" style="width: 300px; height: 300px;">
+                        <h3>Bridgestone Turanza T001</h3>
+                        <p class="tire-size">215/55R17</p>
+                        <p class="tire-price">1,380,000 so'm</p>
+                        <p class="tire-info">Mashina: Kia Optima</p>
+                        <button class="btn-primary" onclick="addToCart('Bridgestone Turanza T001 - Optima', 1380000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="kia-optima" data-size="215/55R17" data-brand="Continental">
+                        <img src="img/tires/tires2.png" alt="Continental Shina" style="width: 300px; height: 300px;">
+                        <h3>Continental PremiumContact 6</h3>
+                        <p class="tire-size">215/55R17</p>
+                        <p class="tire-price">1,360,000 so'm</p>
+                        <p class="tire-info">Mashina: Kia Optima</p>
+                        <button class="btn-primary" onclick="addToCart('Continental PremiumContact 6 - Optima', 1360000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="ford-fusion" data-size="225/50R17" data-brand="Michelin">
+                        <img src="img/tires/tires2.png" alt="Michelin Shina" style="width: 300px; height: 300px;">
+                        <h3>Michelin Pilot Sport 4</h3>
+                        <p class="tire-size">225/50R17</p>
+                        <p class="tire-price">1,500,000 so'm</p>
+                        <p class="tire-info">Mashina: Ford Fusion</p>
+                        <button class="btn-primary" onclick="addToCart('Michelin Pilot Sport 4', 1500000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="ford-fusion" data-size="225/50R17" data-brand="Bridgestone">
+                        <img src="img/tires/tires2.png" alt="Bridgestone Shina" style="width: 300px; height: 300px;">
+                        <h3>Bridgestone Potenza RE050</h3>
+                        <p class="tire-size">225/50R17</p>
+                        <p class="tire-price">1,480,000 so'm</p>
+                        <p class="tire-info">Mashina: Ford Fusion</p>
+                        <button class="btn-primary" onclick="addToCart('Bridgestone Potenza RE050 - Fusion', 1480000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="ford-fusion" data-size="225/50R17" data-brand="Continental">
+                        <img src="img/tires/tires2.png" alt="Continental Shina" style="width: 300px; height: 300px;">
+                        <h3>Continental ContiSportContact 5</h3>
+                        <p class="tire-size">225/50R17</p>
+                        <p class="tire-price">1,520,000 so'm</p>
+                        <p class="tire-info">Mashina: Ford Fusion</p>
+                        <button class="btn-primary" onclick="addToCart('Continental ContiSportContact 5 - Fusion', 1520000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="ford-fusion" data-size="225/50R17" data-brand="Pirelli">
+                        <img src="img/tires/tires2.png" alt="Pirelli Shina" style="width: 300px; height: 300px;">
+                        <h3>Pirelli P Zero</h3>
+                        <p class="tire-size">225/50R17</p>
+                        <p class="tire-price">1,550,000 so'm</p>
+                        <p class="tire-info">Mashina: Ford Fusion</p>
+                        <button class="btn-primary" onclick="addToCart('Pirelli P Zero - Fusion', 1550000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="toyota-corolla" data-size="195/65R15" data-brand="Bridgestone">
+                        <img src="img/tires/tires2.png" alt="Bridgestone Shina" style="width: 300px; height: 300px;">
+                        <h3>Bridgestone Ecopia EP150</h3>
+                        <p class="tire-size">195/65R15</p>
+                        <p class="tire-price">950,000 so'm</p>
+                        <p class="tire-info">Mashina: Toyota Corolla</p>
+                        <button class="btn-primary" onclick="addToCart('Bridgestone Ecopia EP150', 950000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="toyota-corolla" data-size="195/65R15" data-brand="Michelin">
+                        <img src="img/tires/tires2.png" alt="Michelin Shina" style="width: 300px; height: 300px;">
+                        <h3>Michelin Energy Saver</h3>
+                        <p class="tire-size">195/65R15</p>
+                        <p class="tire-price">980,000 so'm</p>
+                        <p class="tire-info">Mashina: Toyota Corolla</p>
+                        <button class="btn-primary" onclick="addToCart('Michelin Energy Saver - Corolla', 980000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="toyota-corolla" data-size="195/65R15" data-brand="Goodyear">
+                        <img src="img/tires/tires2.png" alt="Goodyear Shina" style="width: 300px; height: 300px;">
+                        <h3>Goodyear EfficientGrip Performance</h3>
+                        <p class="tire-size">195/65R15</p>
+                        <p class="tire-price">920,000 so'm</p>
+                        <p class="tire-info">Mashina: Toyota Corolla</p>
+                        <button class="btn-primary" onclick="addToCart('Goodyear EfficientGrip Performance - Corolla', 920000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="toyota-corolla" data-size="195/65R15" data-brand="Continental">
+                        <img src="img/tires/tires2.png" alt="Continental Shina" style="width: 300px; height: 300px;">
+                        <h3>Continental ContiPremiumContact 5</h3>
+                        <p class="tire-size">195/65R15</p>
+                        <p class="tire-price">940,000 so'm</p>
+                        <p class="tire-info">Mashina: Toyota Corolla</p>
+                        <button class="btn-primary" onclick="addToCart('Continental ContiPremiumContact 5 - Corolla', 940000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="hyundai-sonata" data-size="225/50R17" data-brand="Continental">
+                        <img src="img/tires/tires2.png" alt="Continental Shina" style="width: 300px; height: 300px;">
+                        <h3>Continental ContiPremiumContact 5</h3>
+                        <p class="tire-size">225/50R17</p>
+                        <p class="tire-price">1,380,000 so'm</p>
+                        <p class="tire-info">Mashina: Hyundai Sonata</p>
+                        <button class="btn-primary" onclick="addToCart('Continental ContiPremiumContact 5', 1380000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="hyundai-sonata" data-size="225/50R17" data-brand="Michelin">
+                        <img src="img/tires/tires2.png" alt="Michelin Shina" style="width: 300px; height: 300px;">
+                        <h3>Michelin Primacy 4</h3>
+                        <p class="tire-size">225/50R17</p>
+                        <p class="tire-price">1,400,000 so'm</p>
+                        <p class="tire-info">Mashina: Hyundai Sonata</p>
+                        <button class="btn-primary" onclick="addToCart('Michelin Primacy 4 - Sonata', 1400000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="hyundai-sonata" data-size="225/50R17" data-brand="Bridgestone">
+                        <img src="img/tires/tires2.png" alt="Bridgestone Shina" style="width: 300px; height: 300px;">
+                        <h3>Bridgestone Turanza T001</h3>
+                        <p class="tire-size">225/50R17</p>
+                        <p class="tire-price">1,360,000 so'm</p>
+                        <p class="tire-info">Mashina: Hyundai Sonata</p>
+                        <button class="btn-primary" onclick="addToCart('Bridgestone Turanza T001 - Sonata', 1360000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="hyundai-sonata" data-size="225/50R17" data-brand="Pirelli">
+                        <img src="img/tires/tires2.png" alt="Pirelli Shina" style="width: 300px; height: 300px;">
+                        <h3>Pirelli Cinturato P7</h3>
+                        <p class="tire-size">225/50R17</p>
+                        <p class="tire-price">1,420,000 so'm</p>
+                        <p class="tire-info">Mashina: Hyundai Sonata</p>
+                        <button class="btn-primary" onclick="addToCart('Pirelli Cinturato P7 - Sonata', 1420000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="honda-accord" data-size="235/45R18" data-brand="Michelin">
+                        <img src="img/tires/tires2.png" alt="Michelin Shina" style="width: 300px; height: 300px;">
+                        <h3>Michelin Energy Saver</h3>
+                        <p class="tire-size">235/45R18</p>
+                        <p class="tire-price">1,650,000 so'm</p>
+                        <p class="tire-info">Mashina: Honda Accord</p>
+                        <button class="btn-primary" onclick="addToCart('Michelin Energy Saver', 1650000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="honda-accord" data-size="235/45R18" data-brand="Bridgestone">
+                        <img src="img/tires/tires2.png" alt="Bridgestone Shina" style="width: 300px; height: 300px;">
+                        <h3>Bridgestone Turanza T001</h3>
+                        <p class="tire-size">235/45R18</p>
+                        <p class="tire-price">1,620,000 so'm</p>
+                        <p class="tire-info">Mashina: Honda Accord</p>
+                        <button class="btn-primary" onclick="addToCart('Bridgestone Turanza T001 - Accord', 1620000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="honda-accord" data-size="235/45R18" data-brand="Continental">
+                        <img src="img/tires/tires2.png" alt="Continental Shina" style="width: 300px; height: 300px;">
+                        <h3>Continental PremiumContact 6</h3>
+                        <p class="tire-size">235/45R18</p>
+                        <p class="tire-price">1,680,000 so'm</p>
+                        <p class="tire-info">Mashina: Honda Accord</p>
+                        <button class="btn-primary" onclick="addToCart('Continental PremiumContact 6 - Accord', 1680000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="honda-accord" data-size="235/45R18" data-brand="Pirelli">
+                        <img src="img/tires/tires2.png" alt="Pirelli Shina" style="width: 300px; height: 300px;">
+                        <h3>Pirelli P Zero</h3>
+                        <p class="tire-size">235/45R18</p>
+                        <p class="tire-price">1,700,000 so'm</p>
+                        <p class="tire-info">Mashina: Honda Accord</p>
+                        <button class="btn-primary" onclick="addToCart('Pirelli P Zero - Accord', 1700000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="honda-civic" data-size="215/55R16" data-brand="Bridgestone">
+                        <img src="img/tires/tires2.png" alt="Bridgestone Shina" style="width: 300px; height: 300px;">
+                        <h3>Bridgestone Potenza RE050</h3>
+                        <p class="tire-size">215/55R16</p>
+                        <p class="tire-price">1,250,000 so'm</p>
+                        <p class="tire-info">Mashina: Honda Civic</p>
+                        <button class="btn-primary" onclick="addToCart('Bridgestone Potenza RE050', 1250000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="honda-civic" data-size="215/55R16" data-brand="Michelin">
+                        <img src="img/tires/tires2.png" alt="Michelin Shina" style="width: 300px; height: 300px;">
+                        <h3>Michelin Primacy 4</h3>
+                        <p class="tire-size">215/55R16</p>
+                        <p class="tire-price">1,280,000 so'm</p>
+                        <p class="tire-info">Mashina: Honda Civic</p>
+                        <button class="btn-primary" onclick="addToCart('Michelin Primacy 4 - Civic', 1280000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="honda-civic" data-size="215/55R16" data-brand="Continental">
+                        <img src="img/tires/tires2.png" alt="Continental Shina" style="width: 300px; height: 300px;">
+                        <h3>Continental ContiPremiumContact 5</h3>
+                        <p class="tire-size">215/55R16</p>
+                        <p class="tire-price">1,220,000 so'm</p>
+                        <p class="tire-info">Mashina: Honda Civic</p>
+                        <button class="btn-primary" onclick="addToCart('Continental ContiPremiumContact 5 - Civic', 1220000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="honda-civic" data-size="215/55R16" data-brand="Goodyear">
+                        <img src="img/tires/tires2.png" alt="Goodyear Shina" style="width: 300px; height: 300px;">
+                        <h3>Goodyear EfficientGrip Performance</h3>
+                        <p class="tire-size">215/55R16</p>
+                        <p class="tire-price">1,200,000 so'm</p>
+                        <p class="tire-info">Mashina: Honda Civic</p>
+                        <button class="btn-primary" onclick="addToCart('Goodyear EfficientGrip Performance - Civic', 1200000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="mazda-6" data-size="225/55R17" data-brand="Dunlop">
+                        <img src="img/tires/tires2.png" alt="Dunlop Shina" style="width: 300px; height: 300px;">
+                        <h3>Dunlop SP Sport Maxx</h3>
+                        <p class="tire-size">225/55R17</p>
+                        <p class="tire-price">1,320,000 so'm</p>
+                        <p class="tire-info">Mashina: Mazda 6</p>
+                        <button class="btn-primary" onclick="addToCart('Dunlop SP Sport Maxx', 1320000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="mazda-6" data-size="225/55R17" data-brand="Michelin">
+                        <img src="img/tires/tires2.png" alt="Michelin Shina" style="width: 300px; height: 300px;">
+                        <h3>Michelin Primacy 4</h3>
+                        <p class="tire-size">225/55R17</p>
+                        <p class="tire-price">1,350,000 so'm</p>
+                        <p class="tire-info">Mashina: Mazda 6</p>
+                        <button class="btn-primary" onclick="addToCart('Michelin Primacy 4 - Mazda 6', 1350000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="mazda-6" data-size="225/55R17" data-brand="Bridgestone">
+                        <img src="img/tires/tires2.png" alt="Bridgestone Shina" style="width: 300px; height: 300px;">
+                        <h3>Bridgestone Turanza T001</h3>
+                        <p class="tire-size">225/55R17</p>
+                        <p class="tire-price">1,300,000 so'm</p>
+                        <p class="tire-info">Mashina: Mazda 6</p>
+                        <button class="btn-primary" onclick="addToCart('Bridgestone Turanza T001 - Mazda 6', 1300000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="mazda-6" data-size="225/55R17" data-brand="Continental">
+                        <img src="img/tires/tires2.png" alt="Continental Shina" style="width: 300px; height: 300px;">
+                        <h3>Continental PremiumContact 6</h3>
+                        <p class="tire-size">225/55R17</p>
+                        <p class="tire-price">1,340,000 so'm</p>
+                        <p class="tire-info">Mashina: Mazda 6</p>
+                        <button class="btn-primary" onclick="addToCart('Continental PremiumContact 6 - Mazda 6', 1340000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="bmw-3-series" data-size="225/50R17" data-brand="Pirelli">
+                        <img src="img/tires/tires2.png" alt="Pirelli Shina" style="width: 300px; height: 300px;">
+                        <h3>Pirelli P Zero</h3>
+                        <p class="tire-size">225/50R17</p>
+                        <p class="tire-price">1,750,000 so'm</p>
+                        <p class="tire-info">Mashina: BMW 3 Series</p>
+                        <button class="btn-primary" onclick="addToCart('Pirelli P Zero', 1750000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="bmw-3-series" data-size="225/50R17" data-brand="Michelin">
+                        <img src="img/tires/tires2.png" alt="Michelin Shina" style="width: 300px; height: 300px;">
+                        <h3>Michelin Pilot Sport 4</h3>
+                        <p class="tire-size">225/50R17</p>
+                        <p class="tire-price">1,780,000 so'm</p>
+                        <p class="tire-info">Mashina: BMW 3 Series</p>
+                        <button class="btn-primary" onclick="addToCart('Michelin Pilot Sport 4 - BMW 3', 1780000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="bmw-3-series" data-size="225/50R17" data-brand="Continental">
+                        <img src="img/tires/tires2.png" alt="Continental Shina" style="width: 300px; height: 300px;">
+                        <h3>Continental ContiSportContact 5</h3>
+                        <p class="tire-size">225/50R17</p>
+                        <p class="tire-price">1,720,000 so'm</p>
+                        <p class="tire-info">Mashina: BMW 3 Series</p>
+                        <button class="btn-primary" onclick="addToCart('Continental ContiSportContact 5 - BMW 3', 1720000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="bmw-3-series" data-size="225/50R17" data-brand="Bridgestone">
+                        <img src="img/tires/tires2.png" alt="Bridgestone Shina" style="width: 300px; height: 300px;">
+                        <h3>Bridgestone Potenza RE050</h3>
+                        <p class="tire-size">225/50R17</p>
+                        <p class="tire-price">1,700,000 so'm</p>
+                        <p class="tire-info">Mashina: BMW 3 Series</p>
+                        <button class="btn-primary" onclick="addToCart('Bridgestone Potenza RE050 - BMW 3', 1700000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="mercedes-c-class" data-size="225/50R17" data-brand="Continental">
+                        <img src="img/tires/tires2.png" alt="Continental Shina" style="width: 300px; height: 300px;">
+                        <h3>Continental ContiSportContact 5</h3>
+                        <p class="tire-size">225/50R17</p>
+                        <p class="tire-price">1,680,000 so'm</p>
+                        <p class="tire-info">Mashina: Mercedes-Benz C-Class</p>
+                        <button class="btn-primary" onclick="addToCart('Continental ContiSportContact 5', 1680000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="mercedes-c-class" data-size="225/50R17" data-brand="Michelin">
+                        <img src="img/tires/tires2.png" alt="Michelin Shina" style="width: 300px; height: 300px;">
+                        <h3>Michelin Pilot Sport 4</h3>
+                        <p class="tire-size">225/50R17</p>
+                        <p class="tire-price">1,700,000 so'm</p>
+                        <p class="tire-info">Mashina: Mercedes-Benz C-Class</p>
+                        <button class="btn-primary" onclick="addToCart('Michelin Pilot Sport 4 - C-Class', 1700000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="mercedes-c-class" data-size="225/50R17" data-brand="Pirelli">
+                        <img src="img/tires/tires2.png" alt="Pirelli Shina" style="width: 300px; height: 300px;">
+                        <h3>Pirelli P Zero</h3>
+                        <p class="tire-size">225/50R17</p>
+                        <p class="tire-price">1,750,000 so'm</p>
+                        <p class="tire-info">Mashina: Mercedes-Benz C-Class</p>
+                        <button class="btn-primary" onclick="addToCart('Pirelli P Zero - C-Class', 1750000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="mercedes-c-class" data-size="225/50R17" data-brand="Bridgestone">
+                        <img src="img/tires/tires2.png" alt="Bridgestone Shina" style="width: 300px; height: 300px;">
+                        <h3>Bridgestone Potenza RE050</h3>
+                        <p class="tire-size">225/50R17</p>
+                        <p class="tire-price">1,650,000 so'm</p>
+                        <p class="tire-info">Mashina: Mercedes-Benz C-Class</p>
+                        <button class="btn-primary" onclick="addToCart('Bridgestone Potenza RE050 - C-Class', 1650000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="audi-a4" data-size="225/50R17" data-brand="Yokohama">
+                        <img src="img/tires/tires2.png" alt="Yokohama Shina" style="width: 300px; height: 300px;">
+                        <h3>Yokohama Advan Sport V105</h3>
+                        <p class="tire-size">225/50R17</p>
+                        <p class="tire-price">1,550,000 so'm</p>
+                        <p class="tire-info">Mashina: Audi A4</p>
+                        <button class="btn-primary" onclick="addToCart('Yokohama Advan Sport V105', 1550000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="audi-a4" data-size="225/50R17" data-brand="Michelin">
+                        <img src="img/tires/tires2.png" alt="Michelin Shina" style="width: 300px; height: 300px;">
+                        <h3>Michelin Pilot Sport 4</h3>
+                        <p class="tire-size">225/50R17</p>
+                        <p class="tire-price">1,580,000 so'm</p>
+                        <p class="tire-info">Mashina: Audi A4</p>
+                        <button class="btn-primary" onclick="addToCart('Michelin Pilot Sport 4 - A4', 1580000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="audi-a4" data-size="225/50R17" data-brand="Continental">
+                        <img src="img/tires/tires2.png" alt="Continental Shina" style="width: 300px; height: 300px;">
+                        <h3>Continental ContiSportContact 5</h3>
+                        <p class="tire-size">225/50R17</p>
+                        <p class="tire-price">1,540,000 so'm</p>
+                        <p class="tire-info">Mashina: Audi A4</p>
+                        <button class="btn-primary" onclick="addToCart('Continental ContiSportContact 5 - A4', 1540000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="audi-a4" data-size="225/50R17" data-brand="Pirelli">
+                        <img src="img/tires/tires2.png" alt="Pirelli Shina" style="width: 300px; height: 300px;">
+                        <h3>Pirelli P Zero</h3>
+                        <p class="tire-size">225/50R17</p>
+                        <p class="tire-price">1,600,000 so'm</p>
+                        <p class="tire-info">Mashina: Audi A4</p>
+                        <button class="btn-primary" onclick="addToCart('Pirelli P Zero - A4', 1600000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="lexus-es" data-size="215/55R17" data-brand="Bridgestone">
+                        <img src="img/tires/tires2.png" alt="Bridgestone Shina" style="width: 300px; height: 300px;">
+                        <h3>Bridgestone Turanza EL400</h3>
+                        <p class="tire-size">215/55R17</p>
+                        <p class="tire-price">1,420,000 so'm</p>
+                        <p class="tire-info">Mashina: Lexus ES</p>
+                        <button class="btn-primary" onclick="addToCart('Bridgestone Turanza EL400', 1420000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="lexus-es" data-size="215/55R17" data-brand="Michelin">
+                        <img src="img/tires/tires2.png" alt="Michelin Shina" style="width: 300px; height: 300px;">
+                        <h3>Michelin Primacy 4</h3>
+                        <p class="tire-size">215/55R17</p>
+                        <p class="tire-price">1,450,000 so'm</p>
+                        <p class="tire-info">Mashina: Lexus ES</p>
+                        <button class="btn-primary" onclick="addToCart('Michelin Primacy 4 - ES', 1450000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="lexus-es" data-size="215/55R17" data-brand="Continental">
+                        <img src="img/tires/tires2.png" alt="Continental Shina" style="width: 300px; height: 300px;">
+                        <h3>Continental ContiPremiumContact 5</h3>
+                        <p class="tire-size">215/55R17</p>
+                        <p class="tire-price">1,400,000 so'm</p>
+                        <p class="tire-info">Mashina: Lexus ES</p>
+                        <button class="btn-primary" onclick="addToCart('Continental ContiPremiumContact 5 - ES', 1400000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="lexus-es" data-size="215/55R17" data-brand="Pirelli">
+                        <img src="img/tires/tires2.png" alt="Pirelli Shina" style="width: 300px; height: 300px;">
+                        <h3>Pirelli Cinturato P7</h3>
+                        <p class="tire-size">215/55R17</p>
+                        <p class="tire-price">1,480,000 so'm</p>
+                        <p class="tire-info">Mashina: Lexus ES</p>
+                        <button class="btn-primary" onclick="addToCart('Pirelli Cinturato P7 - ES', 1480000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="toyota-rav4" data-size="225/65R17" data-brand="Goodyear">
+                        <img src="img/tires/tires2.png" alt="Goodyear Shina" style="width: 300px; height: 300px;">
+                        <h3>Goodyear Assurance WeatherReady</h3>
+                        <p class="tire-size">225/65R17</p>
+                        <p class="tire-price">1,580,000 so'm</p>
+                        <p class="tire-info">Mashina: Toyota RAV4</p>
+                        <button class="btn-primary" onclick="addToCart('Goodyear Assurance WeatherReady', 1580000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="toyota-rav4" data-size="225/65R17" data-brand="Michelin">
+                        <img src="img/tires/tires2.png" alt="Michelin Shina" style="width: 300px; height: 300px;">
+                        <h3>Michelin Latitude Cross</h3>
+                        <p class="tire-size">225/65R17</p>
+                        <p class="tire-price">1,600,000 so'm</p>
+                        <p class="tire-info">Mashina: Toyota RAV4</p>
+                        <button class="btn-primary" onclick="addToCart('Michelin Latitude Cross - RAV4', 1600000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="toyota-rav4" data-size="225/65R17" data-brand="Bridgestone">
+                        <img src="img/tires/tires2.png" alt="Bridgestone Shina" style="width: 300px; height: 300px;">
+                        <h3>Bridgestone Dueler H/L Alenza</h3>
+                        <p class="tire-size">225/65R17</p>
+                        <p class="tire-price">1,550,000 so'm</p>
+                        <p class="tire-info">Mashina: Toyota RAV4</p>
+                        <button class="btn-primary" onclick="addToCart('Bridgestone Dueler H/L Alenza - RAV4', 1550000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="toyota-rav4" data-size="225/65R17" data-brand="Continental">
+                        <img src="img/tires/tires2.png" alt="Continental Shina" style="width: 300px; height: 300px;">
+                        <h3>Continental CrossContact LX2</h3>
+                        <p class="tire-size">225/65R17</p>
+                        <p class="tire-price">1,570,000 so'm</p>
+                        <p class="tire-info">Mashina: Toyota RAV4</p>
+                        <button class="btn-primary" onclick="addToCart('Continental CrossContact LX2 - RAV4', 1570000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="honda-cr-v" data-size="235/65R17" data-brand="Hankook">
+                        <img src="img/tires/tires2.png" alt="Hankook Shina" style="width: 300px; height: 300px;">
+                        <h3>Hankook Dynapro HP2</h3>
+                        <p class="tire-size">235/65R17</p>
+                        <p class="tire-price">1,280,000 so'm</p>
+                        <p class="tire-info">Mashina: Honda CR-V</p>
+                        <button class="btn-primary" onclick="addToCart('Hankook Dynapro HP2', 1280000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="honda-cr-v" data-size="235/65R17" data-brand="Michelin">
+                        <img src="img/tires/tires2.png" alt="Michelin Shina" style="width: 300px; height: 300px;">
+                        <h3>Michelin Latitude Cross</h3>
+                        <p class="tire-size">235/65R17</p>
+                        <p class="tire-price">1,320,000 so'm</p>
+                        <p class="tire-info">Mashina: Honda CR-V</p>
+                        <button class="btn-primary" onclick="addToCart('Michelin Latitude Cross - CR-V', 1320000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="honda-cr-v" data-size="235/65R17" data-brand="Bridgestone">
+                        <img src="img/tires/tires2.png" alt="Bridgestone Shina" style="width: 300px; height: 300px;">
+                        <h3>Bridgestone Dueler H/L Alenza</h3>
+                        <p class="tire-size">235/65R17</p>
+                        <p class="tire-price">1,300,000 so'm</p>
+                        <p class="tire-info">Mashina: Honda CR-V</p>
+                        <button class="btn-primary" onclick="addToCart('Bridgestone Dueler H/L Alenza - CR-V', 1300000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="honda-cr-v" data-size="235/65R17" data-brand="Goodyear">
+                        <img src="img/tires/tires2.png" alt="Goodyear Shina" style="width: 300px; height: 300px;">
+                        <h3>Goodyear Assurance WeatherReady</h3>
+                        <p class="tire-size">235/65R17</p>
+                        <p class="tire-price">1,310,000 so'm</p>
+                        <p class="tire-info">Mashina: Honda CR-V</p>
+                        <button class="btn-primary" onclick="addToCart('Goodyear Assurance WeatherReady - CR-V', 1310000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="nissan-sentra" data-size="205/55R16" data-brand="Nokian">
+                        <img src="img/tires/tires2.png" alt="Nokian Shina" style="width: 300px; height: 300px;">
+                        <h3>Nokian Hakka Green 2</h3>
+                        <p class="tire-size">205/55R16</p>
+                        <p class="tire-price">1,180,000 so'm</p>
+                        <p class="tire-info">Mashina: Nissan Sentra</p>
+                        <button class="btn-primary" onclick="addToCart('Nokian Hakka Green 2', 1180000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="nissan-sentra" data-size="205/55R16" data-brand="Michelin">
+                        <img src="img/tires/tires2.png" alt="Michelin Shina" style="width: 300px; height: 300px;">
+                        <h3>Michelin Primacy 4</h3>
+                        <p class="tire-size">205/55R16</p>
+                        <p class="tire-price">1,200,000 so'm</p>
+                        <p class="tire-info">Mashina: Nissan Sentra</p>
+                        <button class="btn-primary" onclick="addToCart('Michelin Primacy 4 - Sentra', 1200000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="nissan-sentra" data-size="205/55R16" data-brand="Bridgestone">
+                        <img src="img/tires/tires2.png" alt="Bridgestone Shina" style="width: 300px; height: 300px;">
+                        <h3>Bridgestone Ecopia EP150</h3>
+                        <p class="tire-size">205/55R16</p>
+                        <p class="tire-price">1,150,000 so'm</p>
+                        <p class="tire-info">Mashina: Nissan Sentra</p>
+                        <button class="btn-primary" onclick="addToCart('Bridgestone Ecopia EP150 - Sentra', 1150000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="nissan-sentra" data-size="205/55R16" data-brand="Goodyear">
+                        <img src="img/tires/tires2.png" alt="Goodyear Shina" style="width: 300px; height: 300px;">
+                        <h3>Goodyear EfficientGrip Performance</h3>
+                        <p class="tire-size">205/55R16</p>
+                        <p class="tire-price">1,170,000 so'm</p>
+                        <p class="tire-info">Mashina: Nissan Sentra</p>
+                        <button class="btn-primary" onclick="addToCart('Goodyear EfficientGrip Performance - Sentra', 1170000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="hyundai-tucson" data-size="225/60R17" data-brand="Michelin">
+                        <img src="img/tires/tires2.png" alt="Michelin Shina" style="width: 300px; height: 300px;">
+                        <h3>Michelin Latitude Cross</h3>
+                        <p class="tire-size">225/60R17</p>
+                        <p class="tire-price">1,520,000 so'm</p>
+                        <p class="tire-info">Mashina: Hyundai Tucson</p>
+                        <button class="btn-primary" onclick="addToCart('Michelin Latitude Cross', 1520000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="hyundai-tucson" data-size="225/60R17" data-brand="Bridgestone">
+                        <img src="img/tires/tires2.png" alt="Bridgestone Shina" style="width: 300px; height: 300px;">
+                        <h3>Bridgestone Dueler H/L Alenza</h3>
+                        <p class="tire-size">225/60R17</p>
+                        <p class="tire-price">1,500,000 so'm</p>
+                        <p class="tire-info">Mashina: Hyundai Tucson</p>
+                        <button class="btn-primary" onclick="addToCart('Bridgestone Dueler H/L Alenza - Tucson', 1500000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="hyundai-tucson" data-size="225/60R17" data-brand="Goodyear">
+                        <img src="img/tires/tires2.png" alt="Goodyear Shina" style="width: 300px; height: 300px;">
+                        <h3>Goodyear Assurance WeatherReady</h3>
+                        <p class="tire-size">225/60R17</p>
+                        <p class="tire-price">1,510,000 so'm</p>
+                        <p class="tire-info">Mashina: Hyundai Tucson</p>
+                        <button class="btn-primary" onclick="addToCart('Goodyear Assurance WeatherReady - Tucson', 1510000)">Savatga Qo'shish</button>
+                    </div>
+                    <div class="tire-card" data-car="hyundai-tucson" data-size="225/60R17" data-brand="Continental">
+                        <img src="img/tires/tires2.png" alt="Continental Shina" style="width: 300px; height: 300px;">
+                        <h3>Continental CrossContact LX2</h3>
+                        <p class="tire-size">225/60R17</p>
+                        <p class="tire-price">1,530,000 so'm</p>
+                        <p class="tire-info">Mashina: Hyundai Tucson</p>
+                        <button class="btn-primary" onclick="addToCart('Continental CrossContact LX2 - Tucson', 1530000)">Savatga Qo'shish</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Auto Tires</h3>
+                    <p>Mashinangizga mos shinalarni topish uchun eng yaxshi manba</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Tez Havolalar</h4>
+                    <ul>
+                        <li><a href="index.html">Bosh Sahifa</a></li>
+                        <li><a href="cars.html">Mashinalar</a></li>
+                        <li><a href="tires.html">Shinalar</a></li>
+                        <li><a href="about.html">Biz Haqimizda</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Aloqa</h4>
+                    <p>📞 +998 93 577 05 18</p>
+                    <p>📧 xaker0518@gmail.com</p>
+                    <p>📍 Xonqa tumani</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

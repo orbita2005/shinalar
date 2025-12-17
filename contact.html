@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aloqa - Auto Shinalar</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <div class="logo">
+                    <h1>Auto Shinalar</h1>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Bosh Sahifa</a></li>
+                    <li><a href="cars.html">Mashinalar</a></li>
+                    <li><a href="tires.html">Shinalar</a></li>
+                    <li><a href="about.html">Biz Haqimizda</a></li>
+                    <li><a href="contact.html" class="active">Aloqa</a></li>
+                    <li class="cart-link-hidden"><a href="cart.html">Savat <span id="cartCountBadge" class="cart-badge">0</span></a></li>
+                    <li><a href="login.html" class="btn-login" id="loginBtn">Kirish</a></li>
+                    <li><a href="register.html" class="btn-register" id="registerBtn">Ro'yxatdan O'tish</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <h1>Biz Bilan Bog'laning</h1>
+                <p>Savollaringiz bo'lsa, bizga yozing yoki qo'ng'iroq qiling</p>
+            </div>
+        </section>
+
+        <section class="contact-section">
+            <div class="container">
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <h2>Aloqa Ma'lumotlari</h2>
+                        <div class="contact-item">
+                            <div class="contact-icon">📞</div>
+                            <div>
+                                <h3>Telefon</h3>
+                                <p>+998 93 577 05 18</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">📧</div>
+                            <div>
+                                <h3>Email</h3>
+                                <p>xaker0518@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">📍</div>
+                            <div>
+                                <h3>Manzil</h3>
+                                <p>Xorazm viloyati, Xonqa tumani</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">🕐</div>
+                            <div>
+                                <h3>Ish Vaqti</h3>
+                                <p>Dushanba - Juma: 9:00 - 20:00</p>
+                                <p>Shanba - Yakshanba: 10:00 - 18:00</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-form">
+                        <h2>Xabar Yuborish</h2>
+                        <form id="contactForm" onsubmit="handleContactSubmit(event)">
+                            <div class="form-group">
+                                <label for="name">Ismingiz</label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Telefon</label>
+                                <input type="tel" id="phone" name="phone" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Xabar</label>
+                                <textarea id="message" name="message" rows="5" required></textarea>
+                            </div>
+                            <button type="submit" class="btn-primary">Xabar Yuborish</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Auto Tires</h3>
+                    <p>Mashinangizga mos shinalarni topish uchun eng yaxshi manba</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Tez Havolalar</h4>
+                    <ul>
+                        <li><a href="index.html">Bosh Sahifa</a></li>
+                        <li><a href="cars.html">Mashinalar</a></li>
+                        <li><a href="tires.html">Shinalar</a></li>
+                        <li><a href="about.html">Biz Haqimizda</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Aloqa</h4>
+                    <p>📞 +998 93 577 05 18</p>
+                    <p>📧 xaker0518@gmail.com</p>
+                    <p>📍 Xonqa tumani</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+

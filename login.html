@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kirish - Auto Shinalar</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <div class="logo">
+                    <h1>Auto Shinalar</h1>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Bosh Sahifa</a></li>
+                    <li><a href="cars.html">Mashinalar</a></li>
+                    <li><a href="tires.html">Shinalar</a></li>
+                    <li><a href="about.html">Biz Haqimizda</a></li>
+                    <li><a href="contact.html">Aloqa</a></li>
+                    <li class="cart-link-hidden"><a href="cart.html">Savat <span id="cartCountBadge" class="cart-badge">0</span></a></li>
+                    <li><a href="login.html" class="btn-login active" id="loginBtn">Kirish</a></li>
+                    <li><a href="register.html" class="btn-register" id="registerBtn">Ro'yxatdan O'tish</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="auth-section">
+            <div class="container">
+                <div class="auth-card">
+                    <h2>Kirish</h2>
+                    <p>Hisobingizga kiring</p>
+                    
+                    <form id="loginForm" onsubmit="handleLogin(event)">
+                        <div class="form-group">
+                            <label for="loginEmail">Email</label>
+                            <input type="email" id="loginEmail" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="loginPassword">Parol</label>
+                            <input type="password" id="loginPassword" name="password" required>
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox">
+                                Meni eslab qol
+                            </label>
+                        </div>
+                        <button type="submit" class="btn-primary btn-full">Kirish</button>
+                    </form>
+
+                    <div class="auth-footer">
+                        <p><a href="#">Parolni unutdingizmi?</a></p>
+                        <p>Hisobingiz yo'qmi? <a href="register.html">Ro'yxatdan o'ting</a></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Auto Shinalar</h3>
+                    <p>Mashinangizga mos shinalarni topish uchun eng yaxshi manba</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Tez Havolalar</h4>
+                    <ul>
+                        <li><a href="index.html">Bosh Sahifa</a></li>
+                        <li><a href="cars.html">Mashinalar</a></li>
+                        <li><a href="tires.html">Shinalar</a></li>
+                        <li><a href="about.html">Biz Haqimizda</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Aloqa</h4>
+                    <p>📞 +998 93 577 05 18</p>
+                    <p>📧 xaker0518@gmail.com</p>
+                    <p>📍 Xonqa tumani</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+

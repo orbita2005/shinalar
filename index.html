@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto Shinalar - Bosh Sahifa</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <div class="logo">
+                    <h1>Auto Shinalar</h1>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="active">Bosh Sahifa</a></li>
+                    <li><a href="cars.html">Mashinalar</a></li>
+                    <li><a href="tires.html">Shinalar</a></li>
+                    <li><a href="about.html">Biz Haqimizda</a></li>
+                    <li><a href="contact.html">Aloqa</a></li>
+                    <li class="cart-link-hidden"><a href="cart.html">Savat <span id="cartCountBadge" class="cart-badge">0</span></a></li>
+                    <li><a href="login.html" class="btn-login" id="loginBtn">Kirish</a></li>
+                    <li><a href="register.html" class="btn-register" id="registerBtn">Ro'yxatdan O'tish</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Mashinangizga Mos Shina Toping</h1>
+                <p>Keng assortimentdagi sifatli shinalar va professional maslahat</p>
+                <div class="search-box">
+                    <input type="text" id="carSearch" placeholder="Mashina markasini kiriting...">
+                    <button onclick="searchTires()">Qidirish</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="container">
+                <h2>Nima Uchun Bizni Tanlashadi?</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🎯</div>
+                        <h3>Aniq Moslash</h3>
+                        <p>Mashinangizga 100% mos shinalarni topamiz</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">⭐</div>
+                        <h3>Yuqori Sifat</h3>
+                        <p>Faqat sertifikatlangan va sifatli shinalar</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💰</div>
+                        <h3>Rag'batli Narxlar</h3>
+                        <p>Eng yaxshi narxlar va aksiyalar</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🚚</div>
+                        <h3>Tez Yetkazib Berish</h3>
+                        <p>24 soat ichida yetkazib beramiz</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="popular-cars">
+            <div class="container">
+                <h2>Mashhur Mashinalar</h2>
+                <div class="cars-grid">
+                    <div class="car-card">
+                        <img src="img/cars/Toyota_Corolla.jpg" alt="Toyota Camry">
+                        <h3>Toyota Camry</h3>
+                        <p>Shina o'lchami: 215/60R16</p>
+                        <a href="tires.html?car=toyota-camry" class="btn-primary">Shinalarni Ko'rish</a>
+                    </div>
+                    <div class="car-card">
+                        <img src="img/cars/malibu.jpg" alt="Chevrolet Malibu">
+                        <h3>Chevrolet Malibu</h3>
+                        <p>Shina o'lchami: 225/55R17</p>
+                        <a href="tires.html?car=chevrolet-malibu" class="btn-primary">Shinalarni Ko'rish</a>
+                    </div>
+                    <div class="car-card">
+                        <img src="img/cars/Nissan Altima.jpg" alt="Nissan Altima">
+                        <h3>Nissan Altima</h3>
+                        <p>Shina o'lchami: 215/55R17</p>
+                        <a href="tires.html?car=nissan-altima" class="btn-primary">Shinalarni Ko'rish</a>
+                    </div>
+                    <div class="car-card">
+                        <img src="img//cars/Hyundai Elantra.jpg" alt="Hyundai Elantra">
+                        <h3>Hyundai Elantra</h3>
+                        <p>Shina o'lchami: 205/55R16</p>
+                        <a href="tires.html?car=hyundai-elantra" class="btn-primary">Shinalarni Ko'rish</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Auto Tires</h3>
+                    <p>Mashinangizga mos shinalarni topish uchun eng yaxshi manba</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Tez Havolalar</h4>
+                    <ul>
+                        <li><a href="index.html">Bosh Sahifa</a></li>
+                        <li><a href="cars.html">Mashinalar</a></li>
+                        <li><a href="tires.html">Shinalar</a></li>
+                        <li><a href="about.html">Biz Haqimizda</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Aloqa</h4>
+                    <p>📞 +998 93 577 05 18</p>
+                    <p>📧 xaker0518@gmail.com</p>
+                    <p>📍 Xonqa tumani</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+
